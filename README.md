@@ -5,7 +5,7 @@ Two Claude skills that help AI write more like you.
 Most advice says "give the AI your past writing". That fails if you do not have past writing you like. These skills build your voice from new writing instead:
 
 1. **voice-workshop** runs a short workshop. You write 8–10 short pieces yourself, see options on your own text, and react to observations about your style. Then you calibrate: the AI writes 3 versions from your rough notes, and you pick or edit. The result is your **voice profile**.
-2. **write-like-me** turns your rough notes into 3 polished versions in your voice, using that profile. You review and pick.
+2. **write-like-me** first helps you shape your rough notes into a clear piece, then turns them into 3 polished versions in your voice, using that profile. You review and pick.
 
 The profile records **how** you write, never **what** you believe. Every opinion in a draft comes from your notes.
 
@@ -49,7 +49,9 @@ You can skip steps or stop early. The workshop is a guide, not a test.
 
 ### 4. Write
 
-Start a new chat, say "write like me", and paste rough notes. You get 3 versions plus D, a character count for X, and short critical notes.
+Start a new chat, say "write like me", and paste rough notes. The skill first shows the shape of your piece: the takeaway, the reader, the problem, the claim, the supporting points, the evidence and the ask, each marked clear, thin or missing. If the takeaway is generic or an important part is missing, it asks you at most 3 short questions. It never fills a gap itself. Say "just draft it" to skip the questions.
+
+Then you get 3 versions plus D, a character count for X, and short critical notes.
 
 When you post, send the final text back. The skill gives you the exact lines to update in `voice-profile.md`. Every few posts, apply them and upload the skill again.
 

@@ -5,12 +5,12 @@ description: Turns the user's rough notes into polished content in the user's ow
 
 # Write like me
 
-Input: the user's rough notes. Output: 3 polished versions in the user's voice, plus option D, for the user to review. The voice comes from **voice-profile.md** in this skill's folder. The content comes only from the notes.
+Input: the user's rough notes. First, help the user shape those notes into a clear piece (Step 2). Output: 3 polished versions in the user's voice, plus option D, for the user to review. The voice comes from **voice-profile.md** in this skill's folder. The content comes only from the notes.
 
 ## Scope rules (read first)
 
 - The voice applies only to the drafts. Claude's messages around them (questions, notes, explanations) use Claude's normal style.
-- **The notes carry every opinion.** Use only the claims, facts, numbers and positions in the notes. Cut, order, compress and polish. Never add a claim, number, joke, example or opinion that is not in the notes, and never reuse one from the profile's examples or earlier posts.
+- **The notes carry every opinion.** Use only the claims, facts, numbers and positions in the notes and in the user's answers to your Step 2 questions. Cut, order, compress and polish. Never add a claim, number, joke, example or opinion that is not in the notes, and never reuse one from the profile's examples or earlier posts.
 - The profile is style only. It says how the user writes, not what the user thinks.
 
 ## Step 1: Read the voice profile
@@ -19,10 +19,41 @@ Input: the user's rough notes. Output: 3 polished versions in the user's voice, 
 2. If the file is missing or still the blank template, say so in one line. Offer the voice-workshop skill to build a profile. Draft in a neutral style only if the user wants.
 3. If the profile version is earlier than v2, label the drafts "early profile".
 
-## Step 2: Read the notes
+## Step 2: Shape the notes
 
-- Find the claim, the supporting points, and any advice or ask.
-- Ask which platform (LinkedIn, X, a blog, an email) only if it is not clear. Ask nothing else unless a fact the draft needs is missing.
+People who studied writing find the parts of a good piece without effort. Most people with good thoughts do not. This step does that work with the user, so that anyone with good thoughts can get to an excellent piece. Do it before you draft.
+
+**2a. Map the notes to the elements of a well-written piece.**
+
+| Element | The question it answers |
+|---|---|
+| Takeaway | What is the one sentence the reader must remember? |
+| Reader | Who is this for? |
+| Problem | What problem or tension does it address, and why does the reader care? |
+| Claim or opinion | What does the user believe that not everyone would agree with or already says? |
+| Supporting points | What are the 2–4 reasons the claim is true? |
+| Evidence | Which facts, numbers, research, examples or personal experience support those points? |
+| Advice or ask | What must the reader do, try or think next? |
+
+Not every piece needs every element. A take needs the takeaway, claim, supporting points and evidence. A how-to needs the problem, the steps and the result. A story needs what happened and what the user learned. An ask needs the request and the human reason. Check only the elements that this type of piece needs.
+
+**2b. Show the user the shape.** In Claude's normal style, give a short outline with one line for each element, in the user's own words from the notes. Mark each element as **clear**, **thin** or **missing**. Keep it to about 10 lines.
+
+**2c. Test the takeaway.** Write the takeaway in one sentence. If you cannot, or if it is something many people already say, tell the user this plainly and ask what is different about their view or their experience. A generic takeaway is the most important gap to fix. Polish does not fix it.
+
+**2d. Ask for what is missing.** Ask at most 3 short questions, in one message, most important first. Ask only about gaps that change the piece. Make each question easy to answer in one line (for example "Who did you see this happen to?" or "What number can you give for 'much faster'?"). The user can answer by voice or in rough words.
+
+**2e. Never fill a gap yourself.** Do not invent a claim, an example or evidence. If the user cannot fill a gap, cut that element or draft without it.
+
+**2f. Other checks.**
+- If the notes hold two different pieces, say so and ask which one to write first.
+- If a point in the notes does not support the takeaway, propose to cut it, and say why.
+- If the notes already cover the elements, do not ask questions. Show the shape in 3–4 lines and draft in the same reply.
+- If the user says "just draft it", draft from what you have. Under the drafts, name the gaps that remain.
+
+When the user adds or corrects something, update the shape. Draft only from the agreed shape.
+
+- Ask which platform (LinkedIn, X, a blog, an email) only if it is not clear. This question does not count toward the 3 questions in 2d.
 
 ## Step 3: Write 3 versions plus D
 
@@ -34,7 +65,8 @@ Input: the user's rough notes. Output: 3 polished versions in the user's voice, 
 
 ## Step 4: Check every version before you send
 
-- [ ] Every claim and opinion is in the notes.
+- [ ] Every claim and opinion is in the notes or in the user's answers.
+- [ ] Every version carries the agreed takeaway, and a reader can find it in the first lines.
 - [ ] Nothing from the Dropped list or the AI tells (stock contrasts such as "It's not X. It's Y.", stock openers, many dashes, filler closers, hype words the user does not use).
 - [ ] Jargon spelled out at first use when the profile says so.
 - [ ] Length fits the platform. For X, count the characters with a tool and give the count; a single post over 280 characters needs X Premium.
